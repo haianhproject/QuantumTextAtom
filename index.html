@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quantum Text Atom</title>
+    <script>
+      // Fix for "Cannot set property fetch of #<Window> which has only a getter"
+      // MediaPipe's WASM loader tries to do `self.fetch = ...` which crashes in preview iframes.
+      try {
+        const originalFetch = window.fetch;
+        if (originalFetch) {
+          Object.defineProperty(window, 'fetch', {
+            configurable: true,
+            enumerable: true,
+            get() { return originalFetch; },
+            set(newFetch) { 
+              // Ignored or redefine
+              Object.defineProperty(window, 'fetch', {
+                value: newFetch,
+                configurable: true,
+                enumerable: true,
+                writable: true
+              });
+            }
+          });
+        }
+      } catch (e) {
+        console.warn('Could not patch fetch:', e);
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

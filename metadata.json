@@ -1,0 +1,6 @@
+{
+  "name": "Quantum Text Atom",
+  "description": "Interactive WebAR experience using MediaPipe and R3F with hand tracking.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
+}
